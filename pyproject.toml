@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drone-inspection-grid"
+version = "0.1.0"
+description = "GSD and overlap calculator with inspection grid mission export (JSON/CSV/GeoJSON/HTML) for bridge, wall and facade drone surveys."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Seokjong Yoon" }]
+keywords = ["drone", "photogrammetry", "inspection", "gsd", "mission-planning", "uav"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Engineering",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = []
+
+[project.scripts]
+drone-inspection-grid = "drone_inspection_grid.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["drone_inspection_grid*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
